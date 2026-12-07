@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Essential Contracting Ltd provides practical business consultancy for operations, planning and project delivery.">
   <title>Essential. Business Support | Essential Contracting Ltd</title>
+
   <style>
     :root {
       --paper: #FEFDF9;
@@ -12,7 +13,6 @@
       --yellow: #FDEB7D;
       --blue: #C3E2FF;
       --ink: #302518;
-      --rule: #D5CAB8;
       font-family: "Helvetica Neue", Arial, sans-serif;
       color: var(--ink);
       background: var(--paper);
@@ -22,6 +22,8 @@
     body { margin: 0; }
     a { color: inherit; text-underline-offset: .25em; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    p { line-height: 1.65; }
 
     .wrap {
       width: min(74rem, calc(100% - 3rem));
@@ -39,7 +41,7 @@
 
     .skip-link:focus { transform: none; }
 
-    header, footer > div {
+    .bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -47,8 +49,6 @@
       gap: 1rem;
       padding-block: 1.5rem;
     }
-
-    header { border-bottom: 1px solid var(--rule); }
 
     .brand {
       color: var(--ochre);
@@ -62,44 +62,30 @@
     nav a { font-weight: 600; text-decoration: none; }
     nav a:hover, nav a:focus-visible { text-decoration: underline; }
 
-    h1, h2, h3, p { margin: 0; }
-    p { line-height: 1.65; }
-
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       align-items: end;
-      gap: clamp(2rem, 6vw, 6rem);
-      padding-block: clamp(4rem, 12vw, 10rem);
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: clamp(4rem, 10vw, 9rem);
     }
 
     h1 {
       color: var(--ochre);
-      font-size: clamp(3.5rem, 10vw, 9rem);
+      font-size: clamp(3.5rem, 9vw, 8.5rem);
       font-weight: 800;
-      line-height: .95;
-      letter-spacing: -.06em;
+      line-height: 1;
+      letter-spacing: -.04em;
     }
 
     .support, .tag {
-      font-size: clamp(1.65rem, 4vw, 4rem);
+      font-size: clamp(1.65rem, 4vw, 3.75rem);
       line-height: 1.15;
-      letter-spacing: -.035em;
+      letter-spacing: -.025em;
     }
 
     .support { margin-top: .3em; font-weight: 600; }
-
-    .tag {
-      display: inline-block;
-      margin-top: .18em;
-      padding: .08em .22em;
-      background: var(--yellow);
-    }
-
-    .hero-note {
-      padding-left: 1.5rem;
-      border-left: 1px solid var(--rule);
-    }
+    .tag { margin-top: .18em; color: var(--ochre); }
 
     .hero-note p, .intro {
       max-width: 42rem;
@@ -116,23 +102,18 @@
       text-decoration: none;
     }
 
-    .button:hover, .button:focus-visible { background: var(--blue); }
+    .button:hover, .button:focus-visible { text-decoration: underline; }
 
-    .section {
-      border-top: 1px solid var(--rule);
-      padding-block: clamp(2.5rem, 6vw, 5rem);
-    }
+    .section { padding-block: clamp(3rem, 7vw, 6rem); }
 
     h2 {
-      margin-bottom: .65rem;
-      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.1;
       letter-spacing: -.02em;
     }
 
-    h3 {
-      margin-bottom: .65rem;
-      font-size: 1.25rem;
-    }
+    h3 { margin-bottom: .65rem; font-size: 1.25rem; }
 
     .grid {
       display: grid;
@@ -142,30 +123,36 @@
     }
 
     .card {
-      padding: 1.5rem;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-top: 4px solid var(--blue);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      color: var(--ink);
     }
 
-    footer { background: var(--blue); }
+    #services { background: var(--ochre); color: var(--paper); }
+    #services h2 { color: var(--yellow); }
+    #services .card { background: var(--paper); }
+
+    #about { background: var(--yellow); }
+    #about h2 { color: var(--blue); }
+    #about .card { background: var(--blue); }
+
+    #contact { background: var(--blue); }
+    #contact h2 { color: var(--paper); }
+
+    /* Keep the screenshot colours and define the pale letter shapes. */
+    #about h2, #contact h2 {
+      -webkit-text-stroke: 1px var(--ink);
+    }
 
     @media (max-width: 44rem) {
       .wrap { width: calc(100% - 2rem); }
       .hero, .grid { grid-template-columns: 1fr; }
-
-      .hero-note {
-        padding: 1.25rem 0 0;
-        border-top: 1px solid var(--rule);
-        border-left: 0;
-      }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
 
-  <header class="wrap">
+  <header class="bar wrap">
     <a class="brand" href="#home" aria-label="Essential home">Essential.</a>
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
@@ -175,75 +162,77 @@
     </nav>
   </header>
 
-  <main class="wrap">
-    <section class="hero" id="home" aria-labelledby="home-title">
-      <div>
-        <h1 id="home-title">Essential.</h1>
-        <p class="support">Business Support.</p>
-        <p class="tag">In good order</p>
-      </div>
-      <div class="hero-note">
-        <p>Practical consultancy for businesses that need to make everyday work run better, decide what comes next or get an important project moving.</p>
-        <a class="button" href="#services">Explore our services</a>
+  <main>
+    <section id="home" aria-labelledby="home-title">
+      <div class="hero wrap">
+        <div>
+          <h1 id="home-title">Essential.</h1>
+          <p class="support">Business Support.</p>
+          <p class="tag">In good order</p>
+        </div>
+        <div class="hero-note">
+          <p>Practical consultancy for businesses that need to make everyday work run better, decide what comes next or get an important project moving.</p>
+          <a class="button" href="#services">Explore our services</a>
+        </div>
       </div>
     </section>
 
     <section class="section" id="services" aria-labelledby="services-title">
-      <h2 id="services-title">Services.</h2>
-      <p class="intro">Bring us a process that keeps breaking down, a plan that needs focus or a project that needs someone to help move it forward.</p>
+      <div class="wrap">
+        <h2 id="services-title">Services.</h2>
+        <p class="intro">Bring us a process that keeps breaking down, a plan that needs focus or a project that needs someone to help move it forward.</p>
 
-      <div class="grid">
-        <article class="card">
-          <h3>Operational improvement</h3>
-          <p>We help you see where work stalls, simplify handovers and clarify who owns each step. Together we turn complicated processes into routines your team can use day to day.</p>
-        </article>
-
-        <article class="card">
-          <h3>Business planning</h3>
-          <p>We help you sort competing priorities into a manageable plan, with clear decisions about what to tackle first, who will do it and how you’ll track progress.</p>
-        </article>
-
-        <article class="card">
-          <h3>Project and change support</h3>
-          <p>We help you set milestones, keep decisions moving and make responsibilities clear from the first planning meeting through to handover.</p>
-        </article>
+        <div class="grid">
+          <article class="card">
+            <h3>Operational improvement</h3>
+            <p>We help you see where work stalls, simplify handovers and clarify who owns each step. Together we turn complicated processes into routines your team can use day to day.</p>
+          </article>
+          <article class="card">
+            <h3>Business planning</h3>
+            <p>We help you sort competing priorities into a manageable plan, with clear decisions about what to tackle first, who will do it and how you’ll track progress.</p>
+          </article>
+          <article class="card">
+            <h3>Project and change support</h3>
+            <p>We help you set milestones, keep decisions moving and make responsibilities clear from the first planning meeting through to handover.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About.</h2>
-      <p class="intro">Essential Contracting Ltd works with business owners and teams who need an outside perspective and practical help putting decisions into action.</p>
+      <div class="wrap">
+        <h2 id="about-title">About.</h2>
+        <p class="intro">Essential Contracting Ltd works with business owners and teams who need an outside perspective and practical help putting decisions into action.</p>
 
-      <div class="grid">
-        <article class="card">
-          <h3>Understand the work</h3>
-          <p>We listen to the people doing the work and look at where time, effort or decisions get held up.</p>
-        </article>
-
-        <article class="card">
-          <h3>Agree what matters</h3>
-          <p>We agree what a good outcome looks like, what’s within scope and which steps will make a difference first.</p>
-        </article>
-
-        <article class="card">
-          <h3>Put it into practice</h3>
-          <p>We help make the changes and leave your team with clear responsibilities and tools they can keep using.</p>
-        </article>
+        <div class="grid">
+          <article class="card">
+            <h3>Understand the work</h3>
+            <p>We listen to the people doing the work and look at where time, effort or decisions get held up.</p>
+          </article>
+          <article class="card">
+            <h3>Agree what matters</h3>
+            <p>We agree what a good outcome looks like, what’s within scope and which steps will make a difference first.</p>
+          </article>
+          <article class="card">
+            <h3>Put it into practice</h3>
+            <p>We help make the changes and leave your team with clear responsibilities and tools they can keep using.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact.</h2>
-      <p class="intro">Tell us a little about your business, what you’d like help with and any deadlines you’re working towards. A short email is enough to get started.</p>
-      <a class="button" href="mailto:hello@essentialcontractingltd.com">Email Essential</a>
+      <div class="wrap">
+        <h2 id="contact-title">Contact.</h2>
+        <p class="intro">Tell us a little about your business, what you’d like help with and any deadlines you’re working towards. A short email is enough to get started.</p>
+        <a class="button" href="mailto:hello@essentialcontractingltd.com">Email Essential</a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>Essential Contracting Ltd</span>
-      <a href="#contact">Get in touch</a>
-    </div>
+  <footer class="bar wrap">
+    <span>Essential Contracting Ltd</span>
+    <a href="#contact">Get in touch</a>
   </footer>
 </body>
 </html>
