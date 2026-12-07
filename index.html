@@ -3,10 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Essential Contracting Ltd</title>
+  <meta name="description" content="Essential Contracting Ltd provides practical business consultancy for operations, planning and project delivery.">
+  <title>Essential. Business Support | Essential Contracting Ltd</title>
+  <style>
+    :root {
+      --navy: #102439;
+      --cream: #f7f3ec;
+      --muted: #59636b;
+      --rule: #c9c3b9;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: var(--navy);
+      background: var(--cream);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(74rem, calc(100% - 3rem)); margin-inline: auto; }
+
+    header, footer > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-block: 1.5rem;
+    }
+
+    header { border-bottom: 1px solid var(--rule); }
+    .brand { font-size: 1.75rem; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    nav a { font-weight: 600; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+
+    h1, h2, h3, p { margin: 0; }
+    p, li { line-height: 1.65; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      align-items: end;
+      gap: clamp(2rem, 6vw, 6rem);
+      padding-block: clamp(4rem, 12vw, 10rem);
+    }
+
+    h1 { font-size: clamp(3.5rem, 10vw, 9rem); line-height: .95; letter-spacing: -.075em; }
+    .support, .tag { font-size: clamp(1.65rem, 4vw, 4rem); line-height: 1.12; letter-spacing: -.055em; }
+    .support { margin-top: .3em; font-weight: 600; }
+    .tag { color: var(--muted); }
+    .hero-note { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+    .hero-note p, .intro { font-size: 1.2rem; max-width: 42rem; }
+
+    .button {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: .9rem 1.25rem;
+      background: var(--navy);
+      color: var(--cream);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #29445c; }
+    .section { border-top: 1px solid var(--rule); padding-block: clamp(2.5rem, 6vw, 5rem); }
+    h2 { font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -.06em; margin-bottom: .65rem; }
+    h3 { font-size: 1.25rem; margin-bottom: .65rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .card { padding: 1.5rem; background: #fcf9f4; border: 1px solid var(--rule); }
+    .contact { overflow-wrap: anywhere; }
+    footer { background: var(--navy); color: var(--cream); }
+
+    @media (max-width: 44rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .grid { grid-template-columns: 1fr; }
+      .hero-note { border-left: 0; border-top: 1px solid var(--rule); padding: 1.25rem 0 0; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Essential Contracting Ltd</h1>
-  <p>Our website is coming soon.</p>
+  <header class="wrap">
+    <a class="brand" href="#home" aria-label="Essential home">Essential.</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="home" aria-labelledby="home-title">
+      <div>
+        <h1 id="home-title">Essential.</h1>
+        <p class="support">Business Support.</p>
+        <p class="tag">In good order</p>
+      </div>
+      <div class="hero-note">
+        <p>Practical consultancy for businesses that need to make everyday work run better, decide what comes next or get an important project moving.</p>
+        <a class="button" href="#services">Explore our services</a>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Services.</h2>
+      <p class="intro">Bring us a process that keeps breaking down, a plan that needs focus or a project that needs someone to help move it forward.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Operational improvement</h3>
+          <p>We help you see where work stalls, simplify handovers and clarify who owns each step. Together we turn complicated processes into routines your team can use day to day.</p>
+        </article>
+        <article class="card">
+          <h3>Business planning</h3>
+          <p>We help you sort competing priorities into a manageable plan, with clear decisions about what to tackle first, who will do it and how you’ll track progress.</p>
+        </article>
+        <article class="card">
+          <h3>Project and change support</h3>
+          <p>We help you set milestones, keep decisions moving and make responsibilities clear from the first planning meeting through to handover.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About.</h2>
+      <p class="intro">Essential Contracting Ltd works with business owners and teams who need an outside perspective and practical help putting decisions into action.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Understand the work</h3>
+          <p>We listen to the people doing the work and look at where time, effort or decisions get held up.</p>
+        </article>
+        <article class="card">
+          <h3>Agree what matters</h3>
+          <p>We agree what a good outcome looks like, what’s within scope and which steps will make a difference first.</p>
+        </article>
+        <article class="card">
+          <h3>Put it into practice</h3>
+          <p>We help make the changes and leave your team with clear responsibilities and tools they can keep using.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact.</h2>
+      <p class="intro">Tell us a little about your business, what you’d like help with and any deadlines you’re working towards. A short email is enough to get started.</p>
+      <a class="button" href="mailto:hello@essentialcontractingltd.com">Email Essential</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Essential Contracting Ltd</span>
+      <a href="#contact">Get in touch</a>
+    </div>
+  </footer>
 </body>
 </html>
