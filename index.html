@@ -9,14 +9,14 @@
 
   <style>
     :root {
-      --paper: #FEFDF9;
-      --ochre: #996512;
-      --yellow: #FDEB7D;
-      --blue: #C3E2FF;
-      --ink: #302518;
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      color: var(--ink);
+      --paper: #f5f1e8;
+      --ink: #172d28;
+      --accent: #963e2d;
+      --line: #b9beb3;
+      --display: "Bona Nova SC", Georgia, serif;
       background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.65 system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -24,133 +24,72 @@
     a { color: inherit; text-underline-offset: .25em; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
     h1, h2, h3, p { margin: 0; }
-    p { line-height: 1.65; }
-
-    .wrap {
-      width: min(74rem, calc(100% - 3rem));
-      margin-inline: auto;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: 1rem;
-      left: 1rem;
-      padding: .75rem 1rem;
-      background: var(--paper);
-      transform: translateY(-200%);
-    }
-
-    .skip-link:focus { transform: none; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.08; }
+    h2, h3 { font-weight: 400; }
+    .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
 
     .bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 1rem;
-      padding-block: 1.5rem;
+      flex-wrap: wrap;
+      padding-block: 1.25rem;
     }
 
-    .brand {
-      color: var(--ochre);
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -.035em;
-      text-decoration: none;
+    .brand { font: 700 1.8rem var(--display); text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; }
+    nav a { text-decoration: none; font-size: .9rem; }
+    nav a:hover { text-decoration: underline; }
+
+    .skip-link {
+      position: absolute;
+      top: 0;
+      left: 1rem;
+      background: var(--paper);
+      padding: .5rem;
+      transform: translateY(-150%);
     }
 
-    nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
-    nav a { font-weight: 600; text-decoration: none; }
-    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    .skip-link:focus { transform: none; }
+    #home { background: var(--ink); color: var(--paper); }
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      grid-template-columns: 3fr 2fr;
       align-items: end;
-      gap: clamp(2rem, 5vw, 5rem);
-      padding-block: clamp(4rem, 10vw, 9rem);
+      gap: clamp(2rem, 6vw, 5rem);
+      padding-block: clamp(3rem, 9vw, 7rem);
     }
 
-    h1, h2, h3 {
-      font-family: "Bona Nova SC", Georgia, serif;
-    }
-
-    h1 {
-      color: var(--ochre);
-      font-size: clamp(3.5rem, 9vw, 8.5rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -.04em;
-    }
-
-    .support, .tag {
-      font-size: clamp(1.65rem, 4vw, 3.75rem);
-      line-height: 1.15;
-      letter-spacing: -.025em;
-    }
-
-    .support { margin-top: .3em; font-weight: 600; }
-    .tag { margin-top: .18em; color: var(--ochre); }
-
-    .hero-note p, .intro {
-      max-width: 42rem;
-      font-size: 1.2rem;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 1.25rem;
-      padding: .9rem 1.25rem;
-      background: var(--yellow);
-      color: var(--ink);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .button:hover, .button:focus-visible { text-decoration: underline; }
-
+    h1 { font-size: clamp(3rem, 10vw, 8rem); font-weight: 700; }
+    .support { font-size: clamp(1.3rem, 3vw, 2rem); margin-top: .5rem; }
+    .tag { color: #efbba9; font: italic 1.25rem/1.5 Georgia, serif; }
+    .hero-note { border-top: 1px solid #8b9d93; padding-top: 1rem; }
+    .button { display: inline-block; margin-top: 1.25rem; font-weight: 650; }
+    .button:hover { text-decoration-thickness: 2px; }
     .section { padding-block: clamp(3rem, 7vw, 6rem); }
-
-    h2 {
-      margin-bottom: 1rem;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -.02em;
-    }
-
-    h3 {
-      margin-bottom: .65rem;
-      font-size: 1.25rem;
-      font-weight: 400;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
-    }
+    h2 { font-size: clamp(2.6rem, 6vw, 5rem); margin-bottom: .65rem; }
+    h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+    .intro { max-width: 42rem; }
+    .grid { margin-top: 2rem; border-block: 1px solid var(--line); }
 
     .card {
-      padding: clamp(1.25rem, 3vw, 2rem);
-      color: var(--ink);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: 1rem 2rem;
+      padding-block: 1.35rem;
     }
 
-    #services { background: var(--ochre); color: var(--paper); }
-    #services h2 { color: var(--yellow); }
-    #services .card { background: var(--paper); }
+    .card + .card { border-top: 1px solid var(--line); }
+    #about { background: #e5e8df; }
+    #contact { background: var(--accent); color: var(--paper); }
+    footer { font-size: .9rem; }
 
-    #about { background: var(--yellow); }
-    #about h2 { color: #000; }
-    #about .card { background: var(--blue); }
-
-    #contact { background: var(--blue); }
-    #contact h2 { color: var(--ochre); }
-
-    @media (max-width: 44rem) {
+    @media (max-width: 48rem) {
+      .hero, .card { grid-template-columns: 1fr; }
       .wrap { width: calc(100% - 2rem); }
-      .hero, .grid { grid-template-columns: 1fr; }
+      .card { gap: .5rem; }
     }
   </style>
 </head>
